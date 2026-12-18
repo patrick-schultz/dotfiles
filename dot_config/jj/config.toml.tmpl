@@ -1,0 +1,40 @@
+[user]
+name = {{ .git_name | quote }}
+{{- if .git_email }}
+email = {{ .git_email | quote }}
+{{- end }}
+
+[ui]
+# log showing only recently modified branches
+default-command = ["log", '''-r trunk() | stack(trunk().. & mine() & committer_date(after:"12 weeks ago"), 2)''']
+pager = "delta"
+editor = "hx"
+diff-formatter = ":git"
+
+{{- if eq .chezmoi.os "darwin" }}
+[merge-tools.idea]
+program = "/Applications/IntelliJ IDEA.app/Contents/MacOS/idea"
+diff-args = ["diff", "$left", "$right"]
+edit-args = ["diff", "$left", "$right"]
+merge-args = ["merge", "$left", "$right", "$base", "$output"]
+{{- end }}
+
+[revsets]
+# Shorter prefixes for the current branch
+short-prefixes = "main:: & ~main"
+
+[revset-aliases]
+'stack()' = 'stack(@)'
+'stack(x)' = 'stack(x, 2)'
+'stack(x, n)' = 'ancestors(reachable(x, mutable()), n)'
+'open()' = 'stack(trunk().. & mine(), 1)'
+
+'wip()' = 'description(glob:"wip:*")'
+'archived()' = 'description(glob:"old:*")'
+
+[template-aliases]
+'format_timestamp(timestamp)' = 'timestamp.ago()'
+'format_short_signature(signature)' = 'signature.email().local()'
+
+[aliases]
+sync = ["rebase", "-r", "main.. ~ archived()", "-d", "main"]

@@ -1,0 +1,41 @@
+theme = "gruvbox-material-dark-medium"
+
+[editor]
+line-number = "relative"
+true-color = true
+undercurl = true
+cursorline = true
+rulers = [100]
+color-modes = true
+indent-guides.render = true
+# bufferline = "always"
+whitespace.render = "all"
+
+[editor.lsp]
+display-inlay-hints = true
+display-messages = true
+goto-reference-include-declaration = false
+
+
+[editor.whitespace.characters]
+newline = "¬"
+
+[editor.statusline]
+right = ["diagnostics", "version-control", "position", "file-encoding", "file-type"]
+
+[keys.normal]
+esc = ["collapse_selection", "keep_primary_selection"]
+
+[keys.normal."[".o]
+b = ":theme gruvbox-material-dark-medium"
+
+[keys.normal."]".o]
+b = ":theme gruvbox-material-light-medium"
+
+[keys.normal."="]
+b = ":toggle theme everforest_dark,everforest_light"
+
+# [editor.cursor-shape]
+# insert = "bar"
+# normal = "block"
+# select = "underline"

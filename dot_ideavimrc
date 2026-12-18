@@ -1,0 +1,131 @@
+let mapleader=" "
+
+" (Optional) My own vim commands
+nnoremap Y y$
+
+" Add/edit actions
+nnoremap <leader>gl    :action Vcs.Show.Log<CR>
+vnoremap <leader>gl    :action Vcs.Show.Log<CR>
+ 
+" enable IdeaVim plugins
+set surround
+set commentary
+set argtextobj
+set textobj-entire
+set functiontextobj
+set easymotion
+set highlightedyank
+set which-key
+set timeoutlen=5000
+
+" IdeaVim specific settings
+
+" Make 'J' use smarter IntelliJ "join lines" command
+set ideajoin
+
+" Integrate project scope vim marks with IntelliJ bookmarks
+set ideamarks
+
+" Use visual mode instead of select mode for refactorings
+set idearefactormode=visual
+
+set number
+set relativenumber
+set hlsearch
+set incsearch
+set ignorecase
+set smartcase
+
+nnoremap <C-L> :nohlsearch<CR>
+
+omap if <Plug>InnerFunction
+omap af <Plug>OuterFunction
+vmap if <Plug>InnerFunction
+vmap af <Plug>OuterFunction
+
+" nnoremap U :action FindUsages<CR>
+" nnoremap R :action RenameElement<CR>
+
+let g:WhichKeyDesc_goto_dec  = "gd Goto definition"
+nmap gd <Action>(GotoDeclaration)
+let g:WhichKeyDesc_goto_def  = "gy Goto type definition"
+nmap gy <Action>(GotoTypeDeclaration)
+let g:WhichKeyDesc_goto_refs  = "gr Goto references"
+nmap gr <Action>(ShowUsages)
+let g:WhichKeyDesc_goto_imps  = "gr Goto implementations"
+nmap gi <Action>(GotoImplementation)
+let g:WhichKeyDesc_goto_last_change  = "g. Goto last change"
+nmap g. <Action>(JumpToLastChange)
+let g:WhichKeyDesc_goto_last_accessed_file  = "ga Goto last accessed file"
+nmap ga <Action>(RecentFiles)
+let g:WhichKeyDesc_goto_last_modified_file  = "gm Goto last modified file"
+nmap gm <Action>(RecentChangedFiles)
+
+let g:WhichKeyDesc_window  = "<Space>w Window"
+let g:WhichKeyDesc_window_next  = "<Space>ww Goto next window"
+nmap <Space>ww <Action>(NextSplitter)
+nmap <C-w>w <Action>(NextSplitter)
+nmap <C-w><C-w> <Action>(NextSplitter)
+let g:WhichKeyDesc_window_prev  = "<Space>wW Goto previous window"
+nmap <Space>wW <Action>(PrevSplitter)
+nmap <C-w>W <Action>(PrevSplitter)
+nmap <C-w><C-S-W> <Action>(PrevSplitter)
+let g:WhichKeyDesc_window_hsplit  = "<Space>ws Horizontal bottom split"
+nmap <Space>ws <Action>(SplitHorizontally)
+nmap <C-w>s <Action>(SplitHorizontally)
+nmap <C-w><C-s> <Action>(SplitHorizontally)
+let g:WhichKeyDesc_window_vsplit  = "<Space>wv Vertical right split"
+nmap <Space>wv <Action>(SplitVertically)
+nmap <C-w>v <Action>(SplitVertically)
+nmap <C-w><C-v> <Action>(SplitVertically)
+let g:WhichKeyDesc_window_transpose  = "<Space>wt Transpose splits"
+nmap <Space>wt <Action>(ChangeSplitOrientation)
+nmap <C-w>t <Action>(ChangeSplitOrientation)
+nmap <C-w><C-t> <Action>(ChangeSplitOrientation)
+let g:WhichKeyDesc_window_close  = "<Space>wx Close window"
+nmap <Space>wx <Action>(CloseAllEditors)
+nmap <C-w>x <Action>(CloseAllEditors)
+nmap <C-w><C-x> <Action>(CloseAllEditors)
+let g:WhichKeyDesc_window_only  = "<Space>wo Close windows except current"
+nmap <C-w>o <Action>(UnsplitAll)
+nmap <C-w><C-o> <Action>(UnsplitAll)
+let g:WhichKeyDesc_window_right  = "<Space>w<Right> Jump to right split"
+nnoremap <Space>w<Right> <C-w>l
+nnoremap <C-w><Right> <C-w>l
+let g:WhichKeyDesc_window_left  = "<Space>w<Left> Jump to left split"
+nnoremap <Space>w<Left> <C-w>h
+nnoremap <C-w><Left> <C-w>h
+let g:WhichKeyDesc_window_up  = "<Space>w<Up> Jump to split above"
+nnoremap <Space>w<Up> <C-w>k
+nnoremap <C-w><Up> <C-w>k
+let g:WhichKeyDesc_window_down  = "<Space>w<Down> Jump to split below"
+nnoremap <Space>w<Down> <C-w>j
+nnoremap <C-w><Down> <C-w>j
+
+let g:WhichKeyDesc_space = "<Space> Space"
+let g:WhichKeyDesc_goto_file = "<Space>f Open file picker"
+nmap <Space>f <Action>(GotoFile)
+let g:WhichKeyDesc_goto_buffer = "<Space>b Open buffer picker"
+nmap <Space>b <Action>(RecentFiles)
+let g:WhichKeyDesc_changed_files = "<Space>B Open changed files picker"
+nmap <Space>B <Action>(RecentChangedFiles)
+let g:WhichKeyDesc_jumplist = "<Space>j Open jumplist picker"
+nmap <Space>j <Action>(RecentLocations)
+let g:WhichKeyDesc_recent_changes = "<Space>J Open changes picker"
+nmap <Space>J <Action>(RecentChanges)
+let g:WhichKeyDesc_file_symbols = "<Space>s Open symbol picker"
+nmap <Space>s <Action>(FileStructurePopup)
+let g:WhichKeyDesc_workspace_symbols = "<Space>S Open workspace symbol picker"
+nmap <Space>S <Action>(GotoSymbol)
+let g:WhichKeyDesc_actions_list = "<Space>a Perform code action"
+nmap <Space>a <Action>(Refactorings.QuickListPopupAction)
+let g:WhichKeyDesc_global_search = "<Space>/ Global search in workspace"
+nmap <Space>/ <Action>(FindInPath)
+let g:WhichKeyDesc_quick_docs = "<Space>k Show docs for item under cursor"
+nmap <Space>k <Action>(QuickJavaDoc)
+let g:WhichKeyDesc_rename = "<Space>r Rename symbol"
+nmap <Space>r <Action>(RenameElement)
+let g:WhichKeyDesc_select_refs = "<Space>h Select symbol references"
+nmap <Space>h <Action>(HighlightUsagesInFile)
+let g:WhichKeyDesc_command_palette = "<Space>? Open command palette"
+nmap <Space>? <Action>(GotoAction)

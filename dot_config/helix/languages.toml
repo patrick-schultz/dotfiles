@@ -1,0 +1,28 @@
+[language-server.pyright.config.python.analysis]
+typeCheckingMode = "basic"
+
+[language-server.ruff-lsp]
+command = "ruff-lsp"
+
+# [language-server.ruff-lsp.config.settings]
+# args = ["--ignore", "E501"]
+# run = "onSave"
+
+[[language]]
+name = "scala"
+auto-format = true
+
+[language-server.metals.config]
+superMethodLensesEnabled = false
+showInferredType = true
+showImplicitArguments = true
+showImplicitConversionsAndClasses = true
+
+[[language]]
+name = "markdown"
+soft-wrap.enable = true
+soft-wrap.wrap-at-text-width = true
+
+[[language]]
+name = "python"
+language-servers = ["pyright"]

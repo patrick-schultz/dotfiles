@@ -1,0 +1,15 @@
+# Minimal, fast login shell setup for macOS / GUI apps / coding agents.
+{{- if eq .chezmoi.os "darwin" }}
+if [[ -x /opt/homebrew/bin/brew ]]; then
+  eval "$(/opt/homebrew/bin/brew shellenv)"
+fi
+{{- end }}
+
+typeset -U path PATH
+path=(
+  "$HOME/.local/share/mise/shims"
+  "$HOME/.local/bin"
+  "$HOME/.cargo/bin"
+  $path
+)
+export PATH

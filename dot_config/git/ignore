@@ -1,0 +1,7 @@
+.DS_Store
+.ensime
+.ensime_cache/
+.ipynb_checkpoints/
+**/.claude/settings.local.json
+mise.local.toml
+.mise.local.toml

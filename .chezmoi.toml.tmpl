@@ -1,0 +1,26 @@
+{{- $defaultProfile := "agent-vm" -}}
+{{- if eq .chezmoi.os "darwin" -}}
+{{-   $defaultProfile = "work-mac" -}}
+{{- end -}}
+{{- $profile := env "CHEZMOI_PROFILE" -}}
+{{- if not $profile -}}
+{{-   $profile = promptStringOnce . "profile" "Machine profile (work-mac, personal-mac, agent-vm)" $defaultProfile -}}
+{{- end -}}
+
+{{- $gitName := env "CHEZMOI_GIT_NAME" -}}
+{{- if not $gitName -}}
+{{-   $gitName = promptStringOnce . "git_name" "Git author name" "Patrick Schultz" -}}
+{{- end -}}
+
+{{- $gitEmail := env "CHEZMOI_GIT_EMAIL" -}}
+{{- if not $gitEmail -}}
+{{-   $gitEmail = promptStringOnce . "git_email" "Git author email (optional)" "" -}}
+{{- end -}}
+
+{{- $use1Password := or (eq $profile "work-mac") (eq $profile "personal-mac") -}}
+
+[data]
+    profile = {{ $profile | quote }}
+    git_name = {{ $gitName | quote }}
+    git_email = {{ $gitEmail | quote }}
+    use_1password = {{ $use1Password }}

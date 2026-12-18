@@ -1,0 +1,65 @@
+[user]
+	name = {{ .git_name }}
+{{- if .git_email }}
+	email = {{ .git_email }}
+{{- end }}
+
+[init]
+	defaultBranch = main
+
+[alias]
+	co = checkout
+	ci = commit
+	st = status
+	br = branch
+	type = cat-file -t
+	dump = cat-file -p
+	l = log --relative-date --graph --abbrev-commit
+	ss = status -s
+
+[format]
+	pretty = format:%C(auto)%h%d %s%n %Cgreen%ad%Creset %aN
+
+[core]
+	editor = hx
+	pager = delta
+
+[interactive]
+	diffFilter = delta --color-only
+
+[diff]
+	colorMoved = default
+
+[merge]
+	conflictstyle = zdiff3
+
+[delta]
+	features = gruvbox
+	line-numbers = true
+	navigate = true
+
+{{- if eq .chezmoi.os "darwin" }}
+[credential]
+	helper = osxkeychain
+
+[credential "https://github.com"]
+	helper =
+	helper = !/opt/homebrew/bin/gh auth git-credential
+
+[credential "https://gist.github.com"]
+	helper =
+	helper = !/opt/homebrew/bin/gh auth git-credential
+
+[difftool]
+	prompt = false
+
+[mergetool]
+	prompt = false
+
+[mergetool "Kaleidoscope"]
+	cmd = ksdiff --merge --output \"$MERGED\" --base \"$BASE\" -- \"$LOCAL\" --snapshot \"$REMOTE\" --snapshot
+	trustexitcode = true
+
+[difftool "Kaleidoscope"]
+	cmd = ksdiff --partial-changeset --relative-path \"$MERGED\" -- \"$LOCAL\" \"$REMOTE\"
+{{- end }}

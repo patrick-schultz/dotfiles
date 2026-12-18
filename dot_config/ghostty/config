@@ -1,0 +1,9 @@
+theme = gruvbox-material-hard-dark
+font-family = Triplicate A Code
+font-size = 14.5
+command = /opt/homebrew/bin/fish
+
+keybind = global:cmd+grave_accent=toggle_quick_terminal
+keybind = alt+left=unbind
+keybind = alt+right=unbind
+quick-terminal-position = top
